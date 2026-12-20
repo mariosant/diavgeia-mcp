@@ -1,0 +1,42 @@
+[package]
+name = "diavgeia-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "MCP server for the Greek Diavgeia open-data API"
+license = "MIT"
+authors = ["Marios Antonoudiou"]
+readme = "README.md"
+rust-version = "1.88"
+keywords = ["mcp", "diavgeia", "greece", "open-data", "opendata"]
+categories = ["api-bindings", "command-line-utilities"]
+
+[dependencies]
+rmcp = { version = "3.16", default-features = false, features = [
+    "base64",
+    "macros",
+    "server",
+    "transport-io",
+    "transport-streamable-http-server",
+] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time", "net", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "json",
+    "gzip",
+    "charset",
+] }
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive", "env"] }
+url = "2"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+schemars = "1"
+
+[dev-dependencies]
+wiremock = "0.6"
+tokio = { version = "1", features = ["full"] }
