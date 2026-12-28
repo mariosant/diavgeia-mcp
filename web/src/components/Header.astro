@@ -1,0 +1,25 @@
+---
+const links = [
+  { href: '/docs/getting-started/', label: 'Docs' },
+  { href: '/docs/tools/', label: 'Tools' },
+  { href: 'https://github.com/mariosant/diavgeia-mcp', label: 'GitHub', external: true },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>diavgeia-mcp</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a href={link.href} rel={link.external ? 'noopener noreferrer' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

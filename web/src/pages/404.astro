@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for does not exist.">
+  <Header />
+  <main id="main" class="not-found">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <p class="lede">That page does not exist. Try the documentation instead.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="/docs/getting-started/">Read the docs</a>
+      <a class="button secondary" href="/">Back to the home page</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

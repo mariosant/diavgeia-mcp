@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const [home] = await getCollection('home');
+if (!home) {
+  throw new Error('Missing home page content (src/content/home/home.md)');
+}
+const { Content } = await render(home);
+const { title, eyebrow, description, install } = home.data;
+---
+
+<BaseLayout title={title} description={description} pageTitle={`${title} · diavgeia-mcp`}>
+  <Header />
+  <main id="main" class="landing">
+    <section class="hero">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <div class="hero-actions">
+        <a class="button primary" href="/docs/getting-started/">Get started</a>
+        <a
+          class="button secondary"
+          href="https://github.com/mariosant/diavgeia-mcp"
+          rel="noopener noreferrer">View on GitHub</a
+        >
+      </div>
+      <div class="install" role="group" aria-label="Install command">
+        <span class="install-label">sh</span>
+        <pre><code>{install}</code></pre>
+      </div>
+    </section>
+
+    <article class="prose landing-body">
+      <Content />
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

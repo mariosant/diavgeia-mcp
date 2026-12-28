@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+  docs: CollectionEntry<'docs'>[];
+  prev?: CollectionEntry<'docs'>;
+  next?: CollectionEntry<'docs'>;
+}
+
+const { entry, docs, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const currentPath = Astro.url.pathname;
+const editUrl = `https://github.com/mariosant/diavgeia-mcp/edit/main/web/src/content/docs/${entry.id}.md`;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <Header />
+  <div class="docs-shell">
+    <aside class="sidebar" aria-label="Documentation">
+      <p class="sidebar-title">Documentation</p>
+      <ol>
+        {
+          docs.map((doc) => {
+            const href = `/docs/${doc.id}/`;
+            const active = currentPath === href || currentPath === href.replace(/\/$/, '');
+            return (
+              <li>
+                <a
+                  href={href}
+                  class:list={['sidebar-link', { active }]}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {doc.data.title}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </aside>
+
+    <main id="main" class="doc">
+      <h1>{entry.data.title}</h1>
+      <p class="lede">{entry.data.description}</p>
+
+      <article class="prose">
+        <Content />
+      </article>
+
+      <nav class="pager" aria-label="Documentation pages">
+        {
+          prev ? (
+            <a class="pager-link" href={`/docs/${prev.id}/`}>
+              <span class="pager-label">Previous</span>
+              <span class="pager-title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a class="pager-link pager-next" href={`/docs/${next.id}/`}>
+              <span class="pager-label">Next</span>
+              <span class="pager-title">{next.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+      </nav>
+
+      <p class="edit-line">
+        <a href={editUrl} rel="noopener noreferrer">Edit this page on GitHub</a>
+      </p>
+    </main>
+  </div>
+  <Footer />
+</BaseLayout>
