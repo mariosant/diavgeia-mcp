@@ -2,24 +2,75 @@
 title: "Η Διαύγεια, δίπλα στον AI βοηθό σου."
 eyebrow: "MCP server για τη Διαύγεια"
 description: "Ρώτησε τον AI βοηθό σου για τις αποφάσεις του ελληνικού Δημοσίου σε απλή γλώσσα. Το diavgeia-mcp τον συνδέει με τη Διαύγεια."
-install: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.sh | sh"
+remote: "https://diavgeia-mcp.mariosant.dev/mcp"
 ---
 
-Κάθε μέρα, οι δημόσιοι φορείς της Ελλάδας αναρτούν τις αποφάσεις τους στη Διαύγεια (Δι@ύγεια): προϋπολογισμούς, προσλήψεις, συμβάσεις, επιχορηγήσεις, κανονισμούς. Το `diavgeia-mcp` επιτρέπει στον AI βοηθό σου να τις διαβάζει για λογαριασμό σου. Είναι ένα μικρό πρόσθετο για συμβατούς βοηθούς AI (MCP) και δεν χρειάζεται λογαριασμό ή κλειδί API.
+Το `diavgeia-mcp` είναι έτοιμος server για τη Διαύγεια. Δεν χρειάζεται εγκατάσταση, λογαριασμός ή κλειδί: πρόσθεσέ τον στον βοηθό σου με μία διεύθυνση και ρώτησέ τον ό,τι θέλεις για τις αποφάσεις των δημόσιων φορέων. Διαβάζει μόνο δημόσια δεδομένα.
 
-## Τι μπορείς να κάνεις
+## Claude
 
-- **Ρώτα με τα δικά σου λόγια.** *«Ποιες αποφάσεις πήρε ο Δήμος Αθηναίων την προηγούμενη εβδομάδα;»* Ο βοηθός μετατρέπει την ερώτηση σε αναζήτηση και σου επιστρέφει μια σύντομη, ευανάγνωστη λίστα.
-- **Άνοιξε μια συγκεκριμένη απόφαση.** Έχεις έναν κωδικό ΑΔΑ; Ρώτα περί τίνος πρόκειται, ποιος την υπέγραψε και πότε, και πάρε τον σύνδεσμο για το επίσημο PDF.
-- **Ακολούθησε το χρήμα.** Ψάξε πληρωμές, συμβάσεις και επιχορηγήσεις με ΑΦΜ, ποσό ή κωδικό CPV — ή ψάξε λέξεις μέσα στα ίδια τα έγγραφα.
-- **Βρες ποιος είναι ποιος.** Κοίταξε ένα υπουργείο, δήμο ή άλλο δημόσιο φορέα με όνομα, ΑΦΜ ή συντομογραφία, και δες τις υπηρεσίες και τους υπογράφοντες του.
-- **Χωρίς άγχος.** Μόνο ανάγνωση, χωρίς εγγραφή, χωρίς αποθήκευση δεδομένων. Διαβάζει μόνο ό,τι η Διαύγεια δημοσιεύει ήδη για όλους.
+**Claude (web ή desktop):** Ρυθμίσεις → **Connectors → Add custom connector**, όνομα «Διαύγεια» και διεύθυνση `https://diavgeia-mcp.mariosant.dev/mcp`.
 
-## Δοκίμασε να ρωτήσεις
+**Claude Code:**
 
-- *«Τι αποφάσεις πήρε η Περιφέρεια Αττικής για οδικά έργα τον Νοέμβριο;»*
-- *«Σύνοψε την απόφαση ΡΒΠΕ7ΛΞ-Ν1Ζ και δώσε μου τον σύνδεσμο για το PDF.»*
-- *«Βρες συμβάσεις που δόθηκαν στο ΑΦΜ 118633908 τον Δεκέμβριο.»*
-- *«Βρες τον δημόσιο φορέα δήμος αθηναίων και δείξε μου πρόσφατες αποφάσεις του.»*
+```sh
+claude mcp add --transport http diavgeia https://diavgeia-mcp.mariosant.dev/mcp
+```
 
-Ξεκίνα από τα [πρώτα βήματα](/docs/getting-started/) για να το εγκαταστήσεις και να το συνδέσεις με τον βοηθό σου. Για όρια και συμπεριφορά, δες τα [χρήσιμα να ξέρεις](/docs/good-to-know/).
+## GitHub Copilot
+
+**VS Code:** Άνοιξε την παλέτα εντολών (`Ctrl+Shift+P` / `Cmd+Shift+P`), διάλεξε **MCP: Add Server… → HTTP**, βάλε τη διεύθυνση `https://diavgeia-mcp.mariosant.dev/mcp` και διάλεξε **Global**.
+
+Ή πρόσθεσε στο `mcp.json` σου:
+
+```json
+{
+  "servers": {
+    "diavgeia": {
+      "type": "http",
+      "url": "https://diavgeia-mcp.mariosant.dev/mcp"
+    }
+  }
+}
+```
+
+**Copilot CLI:**
+
+```sh
+copilot mcp add --transport http diavgeia https://diavgeia-mcp.mariosant.dev/mcp
+```
+
+## Codex
+
+```sh
+codex mcp add diavgeia --url https://diavgeia-mcp.mariosant.dev/mcp
+```
+
+Ή πρόσθεσε στο `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.diavgeia]
+url = "https://diavgeia-mcp.mariosant.dev/mcp"
+```
+
+## OpenCode
+
+```sh
+opencode mcp add --global diavgeia --url https://diavgeia-mcp.mariosant.dev/mcp
+```
+
+Ή πρόσθεσε στο `opencode.json` σου:
+
+```json
+{
+  "mcp": {
+    "diavgeia": {
+      "type": "remote",
+      "url": "https://diavgeia-mcp.mariosant.dev/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+Ο πηγαίος κώδικας του `diavgeia-mcp` είναι διαθέσιμος στο [GitHub](https://github.com/mariosant/diavgeia-mcp).

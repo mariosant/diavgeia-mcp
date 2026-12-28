@@ -8,17 +8,8 @@ const home = defineCollection({
     title: z.string(),
     eyebrow: z.string(),
     description: z.string(),
-    install: z.string(),
+    remote: z.string(),
   }),
 });
 
-const docs = defineCollection({
-  loader: glob({ base: './src/content/docs', pattern: '*.md' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    order: z.number(),
-  }),
-});
-
-export const collections = { home, docs };
+export const collections = { home };

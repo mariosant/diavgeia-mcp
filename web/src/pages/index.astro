@@ -9,7 +9,7 @@ if (!home) {
   throw new Error('Missing home page content (src/content/home/home.md)');
 }
 const { Content } = await render(home);
-const { title, eyebrow, description, install } = home.data;
+const { title, eyebrow, description, remote } = home.data;
 ---
 
 <BaseLayout title={title} description={description} pageTitle={`${title} · diavgeia-mcp`}>
@@ -20,16 +20,16 @@ const { title, eyebrow, description, install } = home.data;
       <h1>{title}</h1>
       <p class="lede">{description}</p>
       <div class="hero-actions">
-        <a class="button primary" href="/docs/getting-started/">Πρώτα βήματα</a>
+        <a class="button primary" href="#claude">Πώς θα το προσθέσεις</a>
         <a
           class="button secondary"
           href="https://github.com/mariosant/diavgeia-mcp"
           rel="noopener noreferrer">Δες το στο GitHub</a
         >
       </div>
-      <div class="install" role="group" aria-label="Εντολή εγκατάστασης">
-        <span class="install-label">sh</span>
-        <pre><code>{install}</code></pre>
+      <div class="install install-remote" role="group" aria-label="Έτοιμος server χωρίς εγκατάσταση">
+        <span class="install-label">χωρίς εγκατάσταση</span>
+        <pre><code>{remote}</code></pre>
       </div>
     </section>
 

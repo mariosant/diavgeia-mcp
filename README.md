@@ -10,6 +10,10 @@ both **stdio** and **Streamable HTTP** transports.
 
 Project website and documentation: **https://diavgeia-mcp.mariosant.dev**
 
+**Hosted endpoint (no installation):** `https://diavgeia-mcp.mariosant.dev/mcp`
+— Streamable HTTP, open, read-only and rate limited. The website explains how
+to connect Claude, ChatGPT, OpenCode and other MCP clients.
+
 ## Features
 
 - 14 tools covering decisions, simple and Lucene-style search, decision types,
@@ -29,6 +33,8 @@ Project website and documentation: **https://diavgeia-mcp.mariosant.dev**
 - `advanced_search` takes plain structured filters (text, subject, types,
   organizations, VAT numbers, CPV, dates, amounts); no query syntax has to be
   written inside JSON arguments.
+- HTTP mode adds `/healthz`, optional per-IP rate limiting and a concurrency
+  cap, and `--warm-cache` prefetches reference data at startup.
 
 ## Install
 
@@ -88,12 +94,34 @@ Pull requests run the workflow's planning job only (no release). Regular pushes
 and pull requests are built and tested on Linux, macOS and Windows by the
 [`CI` workflow](.github/workflows/ci.yml).
 
+## Hosted server (Dokploy)
+
+The public endpoint at `https://diavgeia-mcp.mariosant.dev/mcp` runs the same
+binary in Streamable HTTP mode on Dokploy, in project `mariosant.dev` →
+environment `production` as the application `diavgeia-mcp-server`:
+
+- **Source:** custom Git, `https://github.com/mariosant/diavgeia-mcp.git`, branch `main`
+- **Build:** Dockerfile `Dockerfile.rust` (multi-stage `rust:1-slim-bookworm` → `debian:bookworm-slim`, non-root, port 8080)
+- **Domain routes:** host `diavgeia-mcp.mariosant.dev` → `/mcp` port 8080 and `/healthz` port 8080 (the remaining paths on the same host belong to the static website application)
+- **Health check:** `/healthz`
+- **Container flags:** `--http --host 0.0.0.0 --port 8080 --allowed-host diavgeia-mcp.mariosant.dev --warm-cache --rate-limit-per-minute 120 --rate-burst 30 --max-concurrent 64`
+- **Access:** open (no authentication). Protection comes from the shared outbound pacing to Diavgeia (≈ 4 requests/s across all sessions), the per-IP rate limit and the concurrency cap.
+- **Scaling:** one replica; sessions and caches live in memory and a restart drops them (clients re-initialise).
+
+Build the image locally with:
+
+```sh
+docker build -f Dockerfile.rust -t diavgeia-mcp .
+```
+
 ## Website
 
 The project site at https://diavgeia-mcp.mariosant.dev lives in [`web/`](web)
-and is built with [Astro](https://astro.build) from markdown. All copy is in
-markdown: the landing page is `web/src/content/home/home.md` and the docs pages
-are `web/src/content/docs/*.md` (frontmatter `title`, `description`, `order`).
+and is built with [Astro](https://astro.build) from a single Greek markdown
+page (`web/src/content/home/home.md`). It shows the hosted URL and how to add
+it to Claude, GitHub Copilot, Codex and OpenCode, and links to this repository
+for the source code. Frontmatter fields: `title`, `eyebrow`, `description`,
+`remote`.
 
 ```sh
 cd web
@@ -149,6 +177,10 @@ diavgeia-mcp --http --port 8080
 | `--max-retries <N>` | `DIAVGEIA_MAX_RETRIES` | `2` | Retries on 429, 5xx and connection/timeout errors. |
 | `--min-interval-ms <MS>` | `DIAVGEIA_MIN_INTERVAL_MS` | `250` | Minimum spacing between outgoing API requests. `0` disables pacing. |
 | `--user-agent <UA>` | `DIAVGEIA_USER_AGENT` | `diavgeia-mcp/<version>` | User-Agent header. |
+| `--rate-limit-per-minute <N>` | `DIAVGEIA_RATE_LIMIT_PER_MINUTE` | `0` (off) | Per-client-IP token bucket for `/mcp` in HTTP mode. Uses the first `X-Forwarded-For` address, then the socket peer. Rejections are `429` with `Retry-After`. |
+| `--rate-burst <N>` | `DIAVGEIA_RATE_BURST` | `30` | Burst size for the per-IP rate limit. |
+| `--max-concurrent <N>` | `DIAVGEIA_MAX_CONCURRENT` | `0` (off) | Maximum concurrent HTTP requests; excess requests get `503` with `Retry-After`. |
+| `--warm-cache` | `DIAVGEIA_WARM_CACHE` | off | Prefetch organizations, decision types, search terms and dictionaries in the background at startup. |
 | `--log-level <LEVEL>` | `DIAVGEIA_LOG_LEVEL` | `warn` | `error`, `warn`, `info`, `debug`, `trace`. Logs go to stderr; stdout is reserved for MCP. |
 
 In HTTP mode the MCP endpoint is `/mcp`. It keeps in-memory sessions and has no
@@ -266,6 +298,7 @@ src/error.rs     API error type and MCP error conversion
 src/models.rs    API response models and compact tool outputs
 src/schema.rs    JSON Schema helpers (plain integers, string-or-array)
 src/cache.rs     TTL cache
+src/http.rs      HTTP mode: router, /healthz, rate limiter, concurrency cap
 src/server.rs    server state, caches, ServerHandler
 src/tools.rs     tool definitions and tests
 src/util.rs      ADA normalization, Greek folding, date helpers
