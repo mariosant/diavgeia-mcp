@@ -52,6 +52,23 @@ pub struct Cli {
     #[arg(long = "allowed-host", value_delimiter = ',')]
     pub allowed_hosts: Vec<String>,
 
+    /// Per-client-IP rate limit in HTTP mode, in requests per minute (0 disables).
+    #[arg(long, env = "DIAVGEIA_RATE_LIMIT_PER_MINUTE", default_value_t = 0)]
+    pub rate_limit_per_minute: u32,
+
+    /// Token-bucket burst size for the per-IP rate limit.
+    #[arg(long, env = "DIAVGEIA_RATE_BURST", default_value_t = 30)]
+    pub rate_burst: u32,
+
+    /// Maximum concurrent HTTP requests (0 disables the cap).
+    #[arg(long, env = "DIAVGEIA_MAX_CONCURRENT", default_value_t = 0)]
+    pub max_concurrent: usize,
+
+    /// Prefetch reference data (organizations, types, terms, dictionaries) in
+    /// the background at startup.
+    #[arg(long, env = "DIAVGEIA_WARM_CACHE")]
+    pub warm_cache: bool,
+
     /// Log verbosity (error, warn, info, debug, trace). Logs go to stderr.
     #[arg(long, env = "DIAVGEIA_LOG_LEVEL", default_value = "warn")]
     pub log_level: String,

@@ -3,21 +3,19 @@ mod cli;
 mod client;
 mod config;
 mod error;
+mod http;
 mod models;
 mod schema;
 mod server;
 mod tools;
 mod util;
 
-use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
 
 use clap::Parser;
 use rmcp::ServiceExt;
 use rmcp::transport::stdio;
-use rmcp::transport::streamable_http_server::session::local::LocalSessionManager;
-use rmcp::transport::streamable_http_server::{StreamableHttpServerConfig, StreamableHttpService};
 use tracing_subscriber::EnvFilter;
 
 use crate::cli::Cli;
@@ -41,8 +39,17 @@ async fn main() -> anyhow::Result<()> {
     let client = Arc::new(DiavgeiaClient::new(&config)?);
     let server = DiavgeiaServer::new(client);
 
+    if config.warm_cache {
+        let warmer = server.clone();
+        tokio::spawn(async move {
+            if let Err(error) = warmer.warm_caches().await {
+                tracing::warn!(%error, "cache warm-up failed");
+            }
+        });
+    }
+
     if config.http {
-        serve_http(server, &config).await
+        http::serve(server, &config).await
     } else {
         serve_stdio(server).await
     }
@@ -72,6 +79,10 @@ fn resolve_config(cli: &Cli) -> anyhow::Result<Config> {
         host: cli.host,
         port: cli.port,
         allowed_hosts: cli.allowed_hosts.clone(),
+        rate_limit_per_minute: cli.rate_limit_per_minute,
+        rate_burst: cli.rate_burst,
+        max_concurrent: cli.max_concurrent,
+        warm_cache: cli.warm_cache,
     })
 }
 
@@ -79,47 +90,4 @@ async fn serve_stdio(server: DiavgeiaServer) -> anyhow::Result<()> {
     let service = server.serve(stdio()).await?;
     service.waiting().await?;
     Ok(())
-}
-
-async fn serve_http(server: DiavgeiaServer, config: &Config) -> anyhow::Result<()> {
-    let mut http_config = StreamableHttpServerConfig::default();
-    if !config.allowed_hosts.is_empty() {
-        http_config = http_config.with_allowed_hosts(config.allowed_hosts.iter().cloned());
-    }
-    let service = StreamableHttpService::new(
-        move || Ok(server.clone()),
-        Arc::new(LocalSessionManager::default()),
-        http_config,
-    );
-    let app = axum::Router::new().nest_service("/mcp", service);
-
-    let addr = SocketAddr::new(config.host, config.port);
-    let listener = tokio::net::TcpListener::bind(addr).await?;
-    tracing::info!(%addr, "serving MCP over Streamable HTTP at http://{addr}/mcp");
-    axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
-    Ok(())
-}
-
-async fn shutdown_signal() {
-    let ctrl_c = async {
-        let _ = tokio::signal::ctrl_c().await;
-    };
-    #[cfg(unix)]
-    let terminate = async {
-        match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
-            Ok(mut signal) => {
-                signal.recv().await;
-            }
-            Err(_) => std::future::pending::<()>().await,
-        }
-    };
-    #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
-
-    tokio::select! {
-        _ = ctrl_c => {},
-        _ = terminate => {},
-    }
 }

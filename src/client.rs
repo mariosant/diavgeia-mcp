@@ -189,6 +189,10 @@ mod tests {
             host: "127.0.0.1".parse().expect("ip"),
             port: 8080,
             allowed_hosts: Vec::new(),
+            rate_limit_per_minute: 0,
+            rate_burst: 30,
+            max_concurrent: 0,
+            warm_cache: false,
         };
         DiavgeiaClient::new(&config).expect("client")
     }
@@ -259,6 +263,10 @@ mod tests {
             host: "127.0.0.1".parse().expect("ip"),
             port: 0,
             allowed_hosts: Vec::new(),
+            rate_limit_per_minute: 0,
+            rate_burst: 30,
+            max_concurrent: 0,
+            warm_cache: false,
         };
         let client = DiavgeiaClient::new(&config).expect("client");
         let started = std::time::Instant::now();
@@ -306,6 +314,10 @@ mod tests {
             host: "127.0.0.1".parse().expect("ip"),
             port: 0,
             allowed_hosts: Vec::new(),
+            rate_limit_per_minute: 0,
+            rate_burst: 30,
+            max_concurrent: 0,
+            warm_cache: false,
         };
         let client = DiavgeiaClient::new(&config).expect("client");
         let started = std::time::Instant::now();

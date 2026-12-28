@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1
+
+# ---- build stage -----------------------------------------------------------
+FROM rust:1-slim-bookworm AS builder
+WORKDIR /src
+
+# Compile dependencies once, separately from the application source.
+COPY Cargo.toml Cargo.lock ./
+RUN mkdir src \
+    && echo 'fn main() {}' > src/main.rs \
+    && cargo build --release --locked \
+    && rm -rf src
+
+COPY src ./src
+RUN touch src/main.rs && cargo build --release --locked
+
+# ---- runtime stage ---------------------------------------------------------
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin appuser
+
+COPY --from=builder /src/target/release/diavgeia-mcp /usr/local/bin/diavgeia-mcp
+
+USER appuser
+EXPOSE 8080
+ENV DIAVGEIA_LOG_LEVEL=info
+
+# Serves Streamable HTTP at /mcp, health checks at /healthz.
+# 120 requests/minute per IP with a burst of 30; up to 64 concurrent requests.
+ENTRYPOINT [ \
+    "diavgeia-mcp", \
+    "--http", \
+    "--host", "0.0.0.0", \
+    "--port", "8080", \
+    "--allowed-host", "diavgeia-mcp.mariosant.dev", \
+    "--warm-cache", \
+    "--rate-limit-per-minute", "120", \
+    "--rate-burst", "30", \
+    "--max-concurrent", "64" \
+]

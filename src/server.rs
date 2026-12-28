@@ -68,6 +68,20 @@ impl DiavgeiaServer {
         Ok(response.organizations)
     }
 
+    /// Prefetch the reference data caches (used by `--warm-cache`).
+    pub async fn warm_caches(&self) -> Result<(), ApiError> {
+        self.types().await?;
+        self.terms().await?;
+        self.common_terms().await?;
+        self.dictionaries().await?;
+        let organizations = self.organizations(None, None).await?;
+        tracing::info!(
+            organizations = organizations.len(),
+            "reference caches warmed"
+        );
+        Ok(())
+    }
+
     pub(crate) async fn types(&self) -> Result<Arc<Vec<DecisionType>>, ApiError> {
         if let Some(cached) = self.types.get() {
             return Ok(cached);

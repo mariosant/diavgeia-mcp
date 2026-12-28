@@ -19,6 +19,14 @@ pub struct Config {
     pub host: IpAddr,
     pub port: u16,
     pub allowed_hosts: Vec<String>,
+    /// Per-client-IP requests per minute in HTTP mode (0 disables the limit).
+    pub rate_limit_per_minute: u32,
+    /// Token-bucket burst size for the per-IP rate limit.
+    pub rate_burst: u32,
+    /// Maximum concurrent HTTP requests (0 disables the cap).
+    pub max_concurrent: usize,
+    /// Prefetch reference data caches in the background at startup.
+    pub warm_cache: bool,
 }
 
 /// Canonicalize the user supplied base URL.

@@ -54,3 +54,11 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build server image
+        run: docker build -f Dockerfile.rust -t diavgeia-mcp:ci .
