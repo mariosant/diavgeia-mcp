@@ -1,41 +1,33 @@
 ---
 title: "Getting started"
-description: "Install diavgeia-mcp, connect it to your MCP client, and run your first searches against Diavgeia."
+description: "Install diavgeia-mcp, connect it to your AI assistant, and ask your first question."
 order: 1
 ---
 
-`diavgeia-mcp` is a single native binary that speaks MCP over **stdio** (the default) or **Streamable HTTP**. It needs no credentials: the Diavgeia open-data API is public, and the server is read-only.
+You need two things: an AI assistant that supports MCP servers (for example [OpenCode](https://opencode.ai) or Claude Desktop), and a computer running macOS, Linux or Windows. Setup takes a few minutes and only has to be done once.
 
-## Install
+## 1. Install the add-on
 
-Prebuilt binaries are attached to every [GitHub release](https://github.com/mariosant/diavgeia-mcp/releases) for macOS (Apple silicon and Intel), Linux (x86_64 and aarch64) and Windows (x86_64).
+Open a terminal and run the command for your system.
 
 ```sh
-# macOS / Linux — downloads the install script for the latest release
+# macOS or Linux
 curl --proto '=https' --tlsv1.2 -LsSf \
   https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.sh | sh
 ```
 
 ```powershell
-# Windows
+# Windows (PowerShell)
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.ps1 | iex"
 ```
 
-You can also download the archive for your platform from the Releases page and put `diavgeia-mcp` (or `diavgeia-mcp.exe`) on your `PATH`. If you have a Rust toolchain (1.88 or newer):
+If you prefer not to use a script, download the archive for your system from the [Releases page](https://github.com/mariosant/diavgeia-mcp/releases), unzip it, and put the `diavgeia-mcp` file somewhere on your `PATH`.
 
-```sh
-cargo install --locked --git https://github.com/mariosant/diavgeia-mcp
-```
+To check it worked, run `diavgeia-mcp --help` in a new terminal window.
 
-Check the installation:
+## 2. Connect your assistant
 
-```sh
-diavgeia-mcp --help
-```
-
-## Configure your client
-
-### OpenCode (stdio)
+Tell your assistant to start the add-on. In [OpenCode](https://opencode.ai), add this to your `opencode.json`:
 
 ```json
 {
@@ -49,7 +41,7 @@ diavgeia-mcp --help
 }
 ```
 
-### Clients that use `mcpServers`
+Most other assistants use a similar `mcpServers` section in their settings:
 
 ```json
 {
@@ -62,45 +54,18 @@ diavgeia-mcp --help
 }
 ```
 
-### Streamable HTTP
+Not sure where that goes? Look for "MCP servers" in your assistant's settings, or check its documentation for adding a local MCP server. Restart the assistant afterwards if it does not pick up the new server straight away.
 
-Start the server in HTTP mode and point a remote MCP client at `/mcp`:
+## 3. Ask your first question
 
-```sh
-diavgeia-mcp --http --port 8080
-```
+Start a new chat and ask something like:
 
-```json
-{
-  "mcp": {
-    "diavgeia": {
-      "type": "remote",
-      "url": "http://127.0.0.1:8080/mcp",
-      "enabled": true
-    }
-  }
-}
-```
+> Which decisions did the Municipality of Athens publish in the last week?
 
-HTTP mode binds to loopback by default and has no authentication of its own — keep it local or put your own access control in front of it. See [Configuration](/docs/configuration/) for `--host` and `--allowed-host`.
+Your assistant will search Diavgeia and list what it found: each entry shows the decision's reference code (ADA), its subject, when it was issued and published, the issuing body, the type of decision, and a link to the official PDF.
 
-## First queries
+From there:
 
-Once the server is connected, ask your assistant in plain language:
-
-- *"Find the latest decisions of the Municipality of Athens about budgets."*
-- *"Get decision ΡΒΠΕ7ΛΞ-Ν1Ζ and summarise its subject, type and issue date."*
-- *"Which public bodies match 'δήμος αθηναίων'? Show their uid and VAT number."*
-- *"Search for contracts awarded to VAT number 118633908 in December 2026."*
-
-The assistant will reach for `search_decisions`, `get_decision`, `find_organizations` and `advanced_search` on its own, and can look up organisations, signers, types and dictionaries with the reference tools in the [tool reference](/docs/tools/).
-
-## Trying the pilot system
-
-Diavgeia runs a pilot deployment at `test3`. Reads work there without credentials, so you can point the server at it with `--base-url`:
-
-```sh
-diavgeia-mcp --base-url https://test3.diavgeia.gov.gr/luminapi/opendata
-```
-
-The pilot has its own data set and may be reset at any time. The default remains production: `https://diavgeia.gov.gr/luminapi/opendata`.
+- Ask it to **open one** by its ADA — for example *"What is decision ΡΒΠΕ7ΛΞ-Ν1Ζ about?"*
+- Ask it to **narrow the search** by period, body, keyword or amount.
+- Browse [What you can ask](/docs/what-you-can-ask/) for more ideas, and [Good to know](/docs/good-to-know/) for a few things worth knowing about speed and limits.

@@ -1,47 +1,25 @@
 ---
 title: "Diavgeia, for your AI assistant."
 eyebrow: "Model Context Protocol server"
-description: "A read-only Model Context Protocol server for Diavgeia, the Greek government transparency portal, where public bodies publish their administrative decisions."
+description: "Ask your AI assistant about Greek public-sector decisions in plain language. diavgeia-mcp connects it to Diavgeia, the government's transparency portal."
 install: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.sh | sh"
 ---
 
-`diavgeia-mcp` wraps the public Diavgeia open-data API in fourteen MCP tools, so an assistant can search decisions, read their metadata, and resolve the organisations, signers, decision types and dictionaries behind them. It is a single native binary, needs no API key, and never modifies anything.
+Every day, Greek public bodies publish their decisions on Diavgeia (Δι@ύγεια): budgets, hires, contracts, grants, regulations. `diavgeia-mcp` lets your AI assistant read them for you. It is a small add-on for MCP-compatible assistants, and it needs no account or API key.
 
-## What it does
+## What you can do
 
-- **Search without guessing.** `search_decisions` takes ordinary criteria such as organisation, decision type, dates and free text. `advanced_search` adds full-text document search, VAT numbers, CPV codes and amounts as plain structured fields — the query language is built for you.
-- **Follow a decision.** Fetch a single decision by its ADA, see its version history, get the official PDF link, and unpack the type-specific `extraFieldValues` when you ask for them.
-- **Resolve the bureaucracy.** Find public bodies by name, abbreviation, VAT number or uid (Greek accents and case are ignored), then list their units, signers and positions.
-- **Behaves on the network.** Requests are paced, retries honour `Retry-After`, and the large reference lists are cached. Every call to Diavgeia goes through one small client with clear, readable errors.
-- **Tells the model what went wrong.** Validation problems and upstream failures come back as tool results with `isError: true` and a human-readable message, so the assistant can recover instead of failing.
+- **Ask in your own words.** *"Which decisions did the Municipality of Athens publish last week?"* Your assistant turns the question into a search and hands back a short, readable list.
+- **Open a specific decision.** Have a reference code (an ADA)? Ask what the decision is about, who signed it and when, and get a link to the official PDF.
+- **Follow the money.** Search for payments, contracts and grants by tax number, amount or procurement code — or look for words inside the documents themselves.
+- **Find who is who.** Look up a ministry, municipality or other public body by name, VAT number or abbreviation, and see its units and officials.
+- **Nothing to worry about.** Read-only, no sign-up, no stored data. It only reads what Diavgeia already publishes for everyone.
 
-## Add it to your client
+## Try asking
 
-Install the binary, then register it with your MCP client. With [OpenCode](https://opencode.ai):
+- *"What did the Region of Attica decide about road works this month?"*
+- *"Summarise decision ΡΒΠΕ7ΛΞ-Ν1Ζ and give me the link to the PDF."*
+- *"Find contracts awarded to tax number 118633908 in December."*
+- *"Find the public body called δήμος αθηναίων and show its recent decisions."*
 
-```json
-{
-  "mcp": {
-    "diavgeia": {
-      "type": "local",
-      "command": ["diavgeia-mcp"],
-      "enabled": true
-    }
-  }
-}
-```
-
-Every other client uses the same shape — a command and optional arguments:
-
-```json
-{
-  "mcpServers": {
-    "diavgeia": {
-      "command": "diavgeia-mcp",
-      "args": []
-    }
-  }
-}
-```
-
-Read the [getting started guide](/docs/getting-started/) for Windows installs, other clients and the HTTP transport, or browse the [tool reference](/docs/tools/).
+Ready? The [getting started guide](/docs/getting-started/) walks through installing it and connecting your assistant. If you are curious about limits and behaviour, read [Good to know](/docs/good-to-know/).
