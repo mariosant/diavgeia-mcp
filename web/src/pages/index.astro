@@ -19,18 +19,16 @@ const { title, eyebrow, description, remote } = home.data;
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p class="lede">{description}</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#claude">Πώς θα το προσθέσεις</a>
-        <a
-          class="button secondary"
-          href="https://github.com/mariosant/diavgeia-mcp"
-          rel="noopener noreferrer">Δες το στο GitHub</a
-        >
-      </div>
-      <div class="install install-remote" role="group" aria-label="Remote MCP server">
+      <button
+        type="button"
+        class="install install-remote copyable"
+        data-copy={remote}
+        aria-label="Αντιγραφή της διεύθυνσης στο πρόχειρο"
+      >
         <span class="install-label">Remote MCP</span>
-        <pre><code>{remote}</code></pre>
-      </div>
+        <code class="copy-value">{remote}</code>
+        <span class="copy-hint" data-copy-hint aria-live="polite">Αντιγραφή</span>
+      </button>
     </section>
 
     <article class="prose landing-body">
@@ -39,3 +37,46 @@ const { title, eyebrow, description, remote } = home.data;
   </main>
   <Footer />
 </BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.getAttribute('data-copy') || '';
+      const hint = button.querySelector('[data-copy-hint]');
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch {
+        // Fallback for embedded browsers that block the async clipboard API.
+        const area = document.createElement('textarea');
+        area.value = value;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '0';
+        area.style.left = '0';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, value.length);
+        try {
+          const legacy = Reflect.get(document, 'execCommand');
+          copied =
+            typeof legacy === 'function' ? Boolean(Reflect.apply(legacy, document, ['copy'])) : false;
+        } catch {
+          copied = false;
+        }
+        area.remove();
+      }
+      if (!hint) return;
+      hint.textContent = copied ? 'Αντιγράφηκε ✓' : 'Δεν αντιγράφηκε';
+      button.classList.toggle('copied', copied);
+      clearTimeout(button._copyTimer);
+      button._copyTimer = setTimeout(() => {
+        hint.textContent = 'Αντιγραφή';
+        button.classList.remove('copied');
+      }, 1800);
+    });
+  });
+</script>

@@ -17,4 +17,4 @@ remote: "https://diavgeia-mcp.mariosant.dev/mcp"
 claude mcp add --transport http diavgeia https://diavgeia-mcp.mariosant.dev/mcp
 ```
 
-Ο πηγαίος κώδικας του `diavgeia-mcp` είναι διαθέσιμος στο [GitHub](https://github.com/mariosant/diavgeia-mcp).
+Ο πηγαίος κώδικας του `diavgeia-mcp` είναι διαθέσιμος στο [GitHub](https://github.com/mariosant/diavgeia-mcp) — μπορείς να το τρέξεις και τοπικά στον υπολογιστή σου.
