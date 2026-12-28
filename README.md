@@ -12,7 +12,7 @@ Project website and documentation: **https://diavgeia-mcp.mariosant.dev**
 
 **Hosted endpoint (no installation):** `https://diavgeia-mcp.mariosant.dev/mcp`
 — Streamable HTTP, open, read-only and rate limited. The website explains how
-to connect Claude, ChatGPT, OpenCode and other MCP clients.
+to connect Claude.
 
 ## Features
 
@@ -119,8 +119,7 @@ docker build -f Dockerfile.rust -t diavgeia-mcp .
 The project site at https://diavgeia-mcp.mariosant.dev lives in [`web/`](web)
 and is built with [Astro](https://astro.build) from a single Greek markdown
 page (`web/src/content/home/home.md`). It shows the hosted URL and how to add
-it to Claude, GitHub Copilot, Codex and OpenCode, and links to this repository
-for the source code. Frontmatter fields: `title`, `eyebrow`, `description`,
+it to Claude, and links to this repository for the source code. Frontmatter fields: `title`, `eyebrow`, `description`,
 `remote`.
 
 ```sh
