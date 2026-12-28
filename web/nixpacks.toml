@@ -1,4 +1,4 @@
-<!-- Astro is served as static files by Dokploy's Nixpacks builder. -->
+# Astro is built here and served as static files by Dokploy's Nixpacks builder.
 [phases.setup]
 nixPkgs = ["nodejs_24"]
 
