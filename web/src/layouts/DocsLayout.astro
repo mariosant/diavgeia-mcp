@@ -21,8 +21,8 @@ const editUrl = `https://github.com/mariosant/diavgeia-mcp/edit/main/web/src/con
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <Header />
   <div class="docs-shell">
-    <aside class="sidebar" aria-label="Documentation">
-      <p class="sidebar-title">Documentation</p>
+    <aside class="sidebar" aria-label="Τεκμηρίωση">
+      <p class="sidebar-title">Τεκμηρίωση</p>
       <ol>
         {
           docs.map((doc) => {
@@ -52,11 +52,11 @@ const editUrl = `https://github.com/mariosant/diavgeia-mcp/edit/main/web/src/con
         <Content />
       </article>
 
-      <nav class="pager" aria-label="Documentation pages">
+      <nav class="pager" aria-label="Σελίδες τεκμηρίωσης">
         {
           prev ? (
             <a class="pager-link" href={`/docs/${prev.id}/`}>
-              <span class="pager-label">Previous</span>
+              <span class="pager-label">Προηγούμενο</span>
               <span class="pager-title">{prev.data.title}</span>
             </a>
           ) : (
@@ -66,7 +66,7 @@ const editUrl = `https://github.com/mariosant/diavgeia-mcp/edit/main/web/src/con
         {
           next ? (
             <a class="pager-link pager-next" href={`/docs/${next.id}/`}>
-              <span class="pager-label">Next</span>
+              <span class="pager-label">Επόμενο</span>
               <span class="pager-title">{next.data.title}</span>
             </a>
           ) : (
@@ -76,7 +76,7 @@ const editUrl = `https://github.com/mariosant/diavgeia-mcp/edit/main/web/src/con
       </nav>
 
       <p class="edit-line">
-        <a href={editUrl} rel="noopener noreferrer">Edit this page on GitHub</a>
+        <a href={editUrl} rel="noopener noreferrer">Επεξεργασία αυτής της σελίδας στο GitHub</a>
       </p>
     </main>
   </div>

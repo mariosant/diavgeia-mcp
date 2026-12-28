@@ -1,45 +1,45 @@
 ---
-title: "Good to know"
-description: "How the add-on behaves, what it can and cannot see, and a few limits worth knowing."
+title: "Χρήσιμα να ξέρεις"
+description: "Πώς συμπεριφέρεται το πρόσθετο, τι μπορεί και τι δεν μπορεί να δει, και μερικά όρια που αξίζει να ξέρεις."
 order: 3
 ---
 
-## Read-only, no account
+## Μόνο ανάγνωση, χωρίς λογαριασμό
 
-`diavgeia-mcp` never asks you to sign in and never needs an API key. It only reads information that Diavgeia already publishes for everyone, and it cannot post, change or delete anything on the portal.
+Το `diavgeia-mcp` δεν σου ζητά ποτέ να συνδεθείς και δεν χρειάζεται κλειδί API. Διαβάζει μόνο πληροφορίες που η Διαύγεια δημοσιεύει ήδη για όλους, και δεν μπορεί να αναρτήσει, να αλλάξει ή να διαγράψει τίποτα στη Διαύγεια.
 
-## Live data, straight from Diavgeia
+## Ζωντανά δεδομένα, απευθείας από τη Διαύγεια
 
-Every answer comes from Diavgeia at the moment you ask. This is an unofficial project, not part of the Greek government or the Δι@ύγεια programme: if Diavgeia itself is slow or unavailable, your assistant will tell you rather than make something up. For anything official, always check the PDF on Diavgeia.
+Κάθε απάντηση έρχεται από τη Διαύγεια τη στιγμή που ρωτάς. Είναι ανεπίσημο έργο, όχι μέρος της ελληνικής κυβέρνησης ή του προγράμματος Δι@ύγεια: αν η ίδια η Διαύγεια αργεί ή δεν είναι διαθέσιμη, ο βοηθός σου θα σου το πει αντί να αυτοσχεδιάσει. Για οτιδήποτε επίσημο, δες πάντα το PDF στη Διαύγεια.
 
-## Why searches cover about six months
+## Γιατί οι αναζητήσεις καλύπτουν περίπου έξι μήνες
 
-Diavgeia limits a single search to roughly six months of dates. The add-on handles this for you in two ways. If you ask for one date, it searches a full six-month window around it. If you ask for a longer period, it searches the first six months and reports the total number of matches, so you can ask for the next period.
+Η Διαύγεια περιορίζει μία αναζήτηση σε περίπου έξι μήνες ημερομηνιών. Το πρόσθετο το χειρίζεται για σένα με δύο τρόπους. Αν ζητήσεις μία ημερομηνία, ψάχνει ένα πλήρες εξάμηνο γύρω από αυτήν. Αν ζητήσεις μεγαλύτερη περίοδο, ψάχνει τους πρώτους έξι μήνες και σου λέει το σύνολο των αποτελεσμάτων, ώστε να ζητήσεις μετά την επόμενη περίοδο.
 
-In practice: **narrow periods work best**. Ask "January to June 2026" instead of "all of 2026", and follow up with "what about July to December?" when you need more.
+Στην πράξη: **δούλεψε με μικρότερες περιόδους**. Ζήτα «Ιανουάριος έως Ιούνιος 2026» αντί για «όλο το 2026» και συνέχισε με «και Ιούλιος έως Δεκέμβριος;» όταν χρειάζεσαι περισσότερα.
 
-## The first public-body lookup can be slow
+## Η πρώτη αναζήτηση δημόσιου φορέα μπορεί να αργήσει
 
-Greece has thousands of public bodies, and their combined list is large. The first time in a session that you look one up by name, the add-on may need 20–25 seconds to fetch the list from Diavgeia. Later lookups are instant. That is Diavgeia's response time, not a stuck assistant.
+Η Ελλάδα έχει χιλιάδες δημόσιους φορείς και η συγκεντρωτική τους λίστα είναι μεγάλη. Την πρώτη φορά σε μια συνεδρία που ψάχνεις έναν φορέα με το όνομά του, το πρόσθετο μπορεί να χρειαστεί 20–25 δευτερόλεπτα για να κατεβάσει τη λίστα από τη Διαύγεια. Οι επόμενες αναζητήσεις γίνονται αμέσως. Αυτός είναι ο χρόνος απόκρισης της Διαύγειας, όχι κολλημένος βοηθός.
 
-## Polite with the service
+## Ευγενικό με την υπηρεσία
 
-The add-on spaces out its requests, waits and retries when Diavgeia asks it to slow down, and briefly remembers reference lists (decision types, public bodies, dictionaries) so it does not fetch them again and again. There is nothing to configure.
+Το πρόσθετο αραιώνει τα αιτήματα, περιμένει και ξαναδοκιμάζει όταν η Διαύγεια του ζητήσει να επιβραδύνει, και θυμάται για λίγο τις λίστες αναφοράς (είδη αποφάσεων, δημόσιοι φορείς, λεξικά) ώστε να μην τις κατεβάζει ξανά και ξανά. Δεν χρειάζεται να ρυθμίσεις κάτι.
 
-## When something goes wrong, you see why
+## Όταν κάτι πάει στραβά, βλέπεις γιατί
 
-If a reference code is malformed, a date is not understood, a decision does not exist or Diavgeia has a problem, the reason is passed to your assistant in plain words — for example *"Diavgeia API error 404 Not Found: Resource not found"*. Your assistant can then correct the search or tell you what happened, instead of failing silently.
+Αν ένας κωδικός είναι λάθος, μια ημερομηνία δεν είναι στη σωστή μορφή, μια απόφαση δεν υπάρχει ή η Διαύγεια έχει πρόβλημα, ο λόγος περνάει στον βοηθό σου με απλά λόγια — για παράδειγμα *«Diavgeia API error 404 Not Found: Resource not found»*. Ο βοηθός σου μπορεί τότε να διορθώσει την αναζήτηση ή να σου πει τι έγινε, αντί να αποτύχει σιωπηλά.
 
-## Documents stay on Diavgeia
+## Τα έγγραφα μένουν στη Διαύγεια
 
-Decision PDFs are not downloaded or stored. Every decision comes with a link to its official PDF on Diavgeia (`https://diavgeia.gov.gr/doc/<ADA>`), so you can always read the authoritative text yourself.
+Τα PDF των αποφάσεων δεν κατεβαίνουν ούτε αποθηκεύονται. Κάθε απόφαση συνοδεύεται από σύνδεσμο στο επίσημο PDF στη Διαύγεια (`https://diavgeia.gov.gr/doc/<ADA>`), ώστε να μπορείς πάντα να διαβάσεις το επίσημο κείμενο μόνος σου.
 
-## What it cannot see
+## Τι δεν μπορεί να δει
 
-- Only what Diavgeia publishes — the add-on has no other sources.
-- Some decisions legitimately hide personal details, and extra details like amounts or tax numbers differ by decision type. Ask your assistant for "extra details" when you need them, and fall back to the PDF if a field is missing.
-- It does not read scanned PDFs or summarise documents beyond the searchable text Diavgeia itself indexes.
+- Μόνο ό,τι δημοσιεύει η Διαύγεια — το πρόσθετο δεν έχει άλλες πηγές.
+- Κάποιες αποφάσεις κρύβουν νόμιμα προσωπικά στοιχεία, και οι επιπλέον λεπτομέρειες όπως ποσά ή ΑΦΜ διαφέρουν ανά είδος απόφασης. Ζήτα από τον βοηθό σου «επιπλέον λεπτομέρειες» όταν τις χρειάζεσαι και κατέφυγε στο PDF αν λείπει κάτι.
+- Δεν διαβάζει σαρωμένα PDF ούτε συνοψίζει έγγραφα πέρα από το κείμενο που ευρετηριάζει η ίδια η Διαύγεια.
 
-## For developers
+## Για προγραμματιστές
 
-Command-line options, HTTP mode, the pilot environment and the API integration notes are documented in the [GitHub repository](https://github.com/mariosant/diavgeia-mcp).
+Οι επιλογές γραμμής εντολών, η λειτουργία HTTP, το δοκιμαστικό περιβάλλον και οι τεχνικές σημειώσεις του API βρίσκονται στο [αποθετήριο GitHub](https://github.com/mariosant/diavgeia-mcp).

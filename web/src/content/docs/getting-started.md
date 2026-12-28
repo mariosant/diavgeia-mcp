@@ -1,17 +1,17 @@
 ---
-title: "Getting started"
-description: "Install diavgeia-mcp, connect it to your AI assistant, and ask your first question."
+title: "Πρώτα βήματα"
+description: "Εγκατάστησε το diavgeia-mcp, σύνδεσέ το με τον AI βοηθό σου και κάνε την πρώτη σου ερώτηση."
 order: 1
 ---
 
-You need two things: an AI assistant that supports MCP servers (for example [OpenCode](https://opencode.ai) or Claude Desktop), and a computer running macOS, Linux or Windows. Setup takes a few minutes and only has to be done once.
+Χρειάζεσαι δύο πράγματα: έναν AI βοηθό που υποστηρίζει MCP servers (για παράδειγμα το [OpenCode](https://opencode.ai) ή το Claude Desktop) και έναν υπολογιστή με macOS, Linux ή Windows. Η ρύθμιση παίρνει λίγα λεπτά και γίνεται μία φορά.
 
-## 1. Install the add-on
+## 1. Εγκατάστησε το πρόσθετο
 
-Open a terminal and run the command for your system.
+Άνοιξε ένα τερματικό και τρέξε την εντολή για το σύστημά σου.
 
 ```sh
-# macOS or Linux
+# macOS ή Linux
 curl --proto '=https' --tlsv1.2 -LsSf \
   https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.sh | sh
 ```
@@ -21,13 +21,13 @@ curl --proto '=https' --tlsv1.2 -LsSf \
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.ps1 | iex"
 ```
 
-If you prefer not to use a script, download the archive for your system from the [Releases page](https://github.com/mariosant/diavgeia-mcp/releases), unzip it, and put the `diavgeia-mcp` file somewhere on your `PATH`.
+Αν προτιμάς να μη χρησιμοποιήσεις script, κατέβασε το αρχείο για το σύστημά σου από τη [σελίδα Releases](https://github.com/mariosant/diavgeia-mcp/releases), αποσυμπίεσέ το και βάλε το `diavgeia-mcp` κάπου στο `PATH` σου.
 
-To check it worked, run `diavgeia-mcp --help` in a new terminal window.
+Για να δεις ότι δουλεύει, τρέξε `diavgeia-mcp --help` σε ένα νέο παράθυρο τερματικού.
 
-## 2. Connect your assistant
+## 2. Σύνδεσε τον βοηθό σου
 
-Tell your assistant to start the add-on. In [OpenCode](https://opencode.ai), add this to your `opencode.json`:
+Πες στον βοηθό σου να ξεκινά το πρόσθετο. Στο [OpenCode](https://opencode.ai), πρόσθεσε αυτό στο `opencode.json` σου:
 
 ```json
 {
@@ -41,7 +41,7 @@ Tell your assistant to start the add-on. In [OpenCode](https://opencode.ai), add
 }
 ```
 
-Most other assistants use a similar `mcpServers` section in their settings:
+Οι περισσότεροι άλλοι βοηθοί χρησιμοποιούν μια παρόμοια ενότητα `mcpServers` στις ρυθμίσεις τους:
 
 ```json
 {
@@ -54,18 +54,18 @@ Most other assistants use a similar `mcpServers` section in their settings:
 }
 ```
 
-Not sure where that goes? Look for "MCP servers" in your assistant's settings, or check its documentation for adding a local MCP server. Restart the assistant afterwards if it does not pick up the new server straight away.
+Δεν ξέρεις πού μπαίνει; Ψάξε «MCP servers» στις ρυθμίσεις του βοηθού σου ή δες την τεκμηρίωσή του για τοπικό MCP server. Αν δεν εμφανίσει αμέσως τον νέο server, κάνε επανεκκίνηση στον βοηθό.
 
-## 3. Ask your first question
+## 3. Κάνε την πρώτη σου ερώτηση
 
-Start a new chat and ask something like:
+Άνοιξε μια νέα συνομιλία και ρώτησε κάτι σαν:
 
-> Which decisions did the Municipality of Athens publish in the last week?
+> Ποιες αποφάσεις πήρε ο Δήμος Αθηναίων την τελευταία εβδομάδα;
 
-Your assistant will search Diavgeia and list what it found: each entry shows the decision's reference code (ADA), its subject, when it was issued and published, the issuing body, the type of decision, and a link to the official PDF.
+Ο βοηθός θα ψάξει στη Διαύγεια και θα σου δείξει τι βρήκε: κάθε καταχώριση έχει τον κωδικό της απόφασης (ΑΔΑ), το θέμα, πότε εκδόθηκε και αναρτήθηκε, τον φορέα, το είδος της απόφασης και σύνδεσμο για το επίσημο PDF.
 
-From there:
+Από εκεί και πέρα:
 
-- Ask it to **open one** by its ADA — for example *"What is decision ΡΒΠΕ7ΛΞ-Ν1Ζ about?"*
-- Ask it to **narrow the search** by period, body, keyword or amount.
-- Browse [What you can ask](/docs/what-you-can-ask/) for more ideas, and [Good to know](/docs/good-to-know/) for a few things worth knowing about speed and limits.
+- Ζήτα του να **ανοίξει μία** με τον ΑΔΑ της — για παράδειγμα *«Τι είναι η απόφαση ΡΒΠΕ7ΛΞ-Ν1Ζ;»*.
+- Ζήτα του να **περιορίσει την αναζήτηση** σε περίοδο, φορέα, λέξη-κλειδί ή ποσό.
+- Δες το [Τι μπορείς να ρωτήσεις](/docs/what-you-can-ask/) για περισσότερες ιδέες και τα [Χρήσιμα να ξέρεις](/docs/good-to-know/) για ταχύτητα και όρια.

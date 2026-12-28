@@ -1,53 +1,53 @@
 ---
-title: "What you can ask"
-description: "Real questions you can put to your assistant, and what comes back."
+title: "Τι μπορείς να ρωτήσεις"
+description: "Πραγματικές ερωτήσεις που μπορείς να κάνεις στον βοηθό σου και τι σου επιστρέφει."
 order: 2
 ---
 
-Your assistant decides which lookup to use on its own; you just ask in plain language. Here are the kinds of questions that work well.
+Ο βοηθός σου αποφασίζει μόνος του ποια αναζήτηση ταιριάζει· εσύ απλώς ρωτάς με τα δικά σου λόγια. Ακολουθούν ερωτήσεις που δουλεύουν καλά.
 
-## Find decisions
+## Βρες αποφάσεις
 
-- *"What did the Region of Attica decide about road works in November?"*
-- *"Show me decisions of the Ministry of Finance from the last two weeks."*
-- *"Find decisions whose subject mentions ΕΓΚΡΙΣΗ and were issued in December 2026."*
+- *«Τι αποφάσεις πήρε η Περιφέρεια Αττικής για οδικά έργα τον Νοέμβριο;»*
+- *«Δείξε μου αποφάσεις του Υπουργείου Οικονομικών από τις τελευταίες δύο εβδομάδες.»*
+- *«Βρες αποφάσεις που στο θέμα τους αναφέρουν ΕΓΚΡΙΣΗ και εκδόθηκαν τον Δεκέμβριο του 2026.»*
 
-You get back a short list, newest first, with the reference code (ADA), subject, issue and publication dates, issuing body, decision type and a link to the official PDF. Ask for "more" to see the next page.
+Παίρνεις πίσω μια σύντομη λίστα, με τις νεότερες πρώτες, με τον κωδικό (ΑΔΑ), το θέμα, τις ημερομηνίες έκδοσης και ανάρτησης, τον φορέα, το είδος της απόφασης και σύνδεσμο για το επίσημο PDF. Ζήτα «κι άλλες» για την επόμενη σελίδα.
 
-## Open one decision
+## Άνοιξε μια απόφαση
 
-If you have an ADA — the code printed on every published decision, like `ΡΒΠΕ7ΛΞ-Ν1Ζ` — ask directly:
+Αν έχεις έναν ΑΔΑ — τον κωδικό που αναγράφεται σε κάθε αναρτημένη απόφαση, όπως `ΡΒΠΕ7ΛΞ-Ν1Ζ` — ρώτα απευθείας:
 
-- *"What is decision ΡΒΠΕ7ΛΞ-Ν1Ζ about?"*
-- *"Who signed it, and when was it published?"*
-- *"Were there any corrections or revocations?"*
-- *"Include the extra details for this decision."*
+- *«Τι είναι η απόφαση ΡΒΠΕ7ΛΞ-Ν1Ζ;»*
+- *«Ποιος την υπέγραψε και πότε αναρτήθηκε;»*
+- *«Έχει γίνει κάποια διόρθωση ή ανάκληση;»*
+- *«Δώσε μου και τις επιπλέον λεπτομέρειες αυτής της απόφασης.»*
 
-Some decision types carry extra information, such as amounts, tax numbers or related decisions. Ask for it whenever you need it, or check the [official PDF](https://diavgeia.gov.gr) for the full text.
+Κάποια είδη αποφάσεων έχουν επιπλέον πληροφορίες, όπως ποσά, ΑΦΜ ή σχετικές αποφάσεις. Ζήτα τις όποτε τις χρειάζεσαι ή δες το [επίσημο PDF](https://diavgeia.gov.gr) για το πλήρες κείμενο.
 
-## Follow the money
+## Ακολούθησε το χρήμα
 
-The advanced search looks at who paid whom, how much, and for what:
+Η σύνθετη αναζήτηση κοιτάζει ποιος πλήρωσε ποιον, πόσο και για τι:
 
-- *"Find decisions from December 2026 where tax number 118633908 received money."*
-- *"What contracts between 500 and 1,000 euros did the Municipality of Athens award?"*
-- *"Show me decisions from 2026 with procurement code 45000000."*
+- *«Βρες αποφάσεις του Δεκεμβρίου 2026 όπου το ΑΦΜ 118633908 εισέπραξε χρήματα.»*
+- *«Ποιες συμβάσεις από 500 έως 1.000 ευρώ έκανε ο Δήμος Αθηναίων;»*
+- *«Δείξε μου αποφάσεις του 2026 με κωδικό CPV 45000000.»*
 
-You can search inside the text of the documents as well:
+Μπορείς να ψάξεις και μέσα στο κείμενο των εγγράφων:
 
-- *"Find decisions from December that mention προϋπολογισμός."*
+- *«Βρες αποφάσεις του Δεκεμβρίου που αναφέρουν προϋπολογισμό.»*
 
-## Public bodies and people
+## Δημόσιοι φορείς και πρόσωπα
 
-- *"Find the public body called δήμος αθηναίων."*
-- *"Which organisation has VAT number 090025537?"*
-- *"List the units of that body, and its signers."*
-- *"Search for decisions by that signer."*
+- *«Βρες τον δημόσιο φορέα δήμος αθηναίων.»*
+- *«Ποιος οργανισμός έχει ΑΦΜ 090025537;»*
+- *«Δείξε μου τις υπηρεσίες και τους υπογράφοντες αυτού του φορέα.»*
+- *«Ψάξε αποφάσεις αυτού του υπογράφοντα.»*
 
-Names are matched loosely: accents, upper or lower case and small spelling differences do not matter. You can also look up official positions, decision types and reference lists such as ΦΕΚ types or CPV categories by just asking.
+Τα ονόματα ταιριάζουν χαλαρά: τόνοι, κεφαλαία ή πεζά και μικρές διαφορές στη γραφή δεν παίζουν ρόλο. Μπορείς επίσης να ζητήσεις οργανικές θέσεις, είδη αποφάσεων και λεξικά αναφοράς, όπως τύπους ΦΕΚ ή κατηγορίες CPV.
 
-## A few tips
+## Μερικές συμβουλές
 
-- **Give a period.** Ask for "January to June" rather than "all of 2024" — see [Good to know](/docs/good-to-know/) for why.
-- **Use whatever identifier you have.** A name, an ADA, a tax number or an organisation code all work.
-- **Ask follow-ups.** Your assistant remembers the conversation, so "and the ones from the next month?" or "show me the second one's PDF link" usually just works.
+- **Δώσε μια περίοδο.** Ζήτα «Ιανουάριο έως Ιούνιο» αντί για «όλο το 2024» — δες τα [Χρήσιμα να ξέρεις](/docs/good-to-know/) για τον λόγο.
+- **Χρησιμοποίησε ό,τι στοιχείο έχεις.** Ένα όνομα, ένας ΑΔΑ, ένα ΑΦΜ ή ένας κωδικός φορέα δουλεύουν όλα.
+- **Συνέχισε τη συζήτηση.** Ο βοηθός θυμάται τι είπατε, οπότε «και του επόμενου μήνα;» ή «δώσε μου τον σύνδεσμο PDF του δεύτερου» συνήθως δουλεύουν κατευθείαν.

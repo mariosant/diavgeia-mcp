@@ -1,31 +1,31 @@
 ---
-title: "Troubleshooting"
-description: "Common hiccups and how to sort them out."
+title: "Επίλυση προβλημάτων"
+description: "Συνηθισμένα προβληματάκια και πώς λύνονται."
 order: 4
 ---
 
-## My assistant does not see Diavgeia
+## Ο βοηθός μου δεν βλέπει τη Διαύγεια
 
-1. Check the add-on is installed: open a new terminal and run `diavgeia-mcp --help`. If the command is not found, redo step 1 of [Getting started](/docs/getting-started/).
-2. Check your assistant's settings contain the `diavgeia` entry, with the exact spelling and the right file location.
-3. Restart the assistant. Many of them only load MCP servers when they start.
+1. Έλεγξε ότι το πρόσθετο είναι εγκατεστημένο: άνοιξε ένα νέο τερματικό και τρέξε `diavgeia-mcp --help`. Αν η εντολή δεν βρίσκεται, ξανακάνε το βήμα 1 από τα [πρώτα βήματα](/docs/getting-started/).
+2. Έλεγξε ότι στις ρυθμίσεις του βοηθού σου υπάρχει η καταχώριση `diavgeia`, με τη σωστή ορθογραφία και στο σωστό σημείο.
+3. Κάνε επανεκκίνηση στον βοηθό. Πολλοί φορτώνουν τους MCP servers μόνο όταν ξεκινούν.
 
-## "Invalid ADA" or "decision not found"
+## «Μη έγκυρος ΑΔΑ» ή «η απόφαση δεν βρέθηκε»
 
-An ADA looks like `ΡΒΠΕ7ΛΞ-Ν1Ζ` — Greek capital letters and digits, with one hyphen. Copy it directly from the Diavgeia page or from a search result. Lower case and missing accents are fine, so `ρβπε7λξ-ν1ζ` works too. A well-formed code that returns "not found" usually means the decision is not published, was revoked, or belongs to another system.
+Ένας ΑΔΑ μοιάζει με `ΡΒΠΕ7ΛΞ-Ν1Ζ` — ελληνικά κεφαλαία και ψηφία, με μία παύλα. Αντίγραψέ τον απευθείας από τη σελίδα της Διαύγειας ή από ένα αποτέλεσμα αναζήτησης. Τα πεζά και οι τόνοι δεν πειράζουν, οπότε το `ρβπε7λξ-ν1ζ` δουλεύει επίσης. Ένας σωστός κωδικός που επιστρέφει «δεν βρέθηκε» συνήθως σημαίνει ότι η απόφαση δεν είναι αναρτημένη, έχει ανακληθεί ή ανήκει σε άλλο σύστημα.
 
-## No results for a period last year
+## Δεν βρίσκω αποτελέσματα για περίοδο πέρσι
 
-That is the six-month limit described in [Good to know](/docs/good-to-know/). Ask for a narrower period, for example *"January to June 2025"*, then ask about the next six months.
+Αυτό είναι το όριο των έξι μηνών που περιγράφεται στα [χρήσιμα να ξέρεις](/docs/good-to-know/). Ζήτα μικρότερη περίοδο, για παράδειγμα *«Ιανουάριος έως Ιούνιος 2025»*, και μετά ρώτα για το επόμενο εξάμηνο.
 
-## The first organisation search takes ages
+## Η πρώτη αναζήτηση φορέα αργεί πολύ
 
-Looking up a public body by name for the first time can take 20–25 seconds while the list of all public bodies is fetched. The next one is instant. If it still fails, the message will say why.
+Η αναζήτηση δημόσιου φορέα με το όνομά του μπορεί να πάρει 20–25 δευτερόλεπτα την πρώτη φορά, όσο κατεβαίνει η λίστα όλων των δημόσιων φορέων. Η επόμενη γίνεται αμέσως. Αν πάλι αποτύχει, το μήνυμα θα σου πει γιατί.
 
-## A result looks incomplete
+## Ένα αποτέλεσμα φαίνεται ελλιπές
 
-Ask your assistant to *"include the extra details"* for that decision. Some information (amounts, tax numbers, related decisions) depends on the type of decision and is only fetched when requested. The official PDF link is always there for the full text.
+Ζήτα από τον βοηθό σου να συμπεριλάβει «και τις επιπλέον λεπτομέρειες» για αυτή την απόφαση. Κάποιες πληροφορίες (ποσά, ΑΦΜ, σχετικές αποφάσεις) εξαρτώνται από το είδος της απόφασης και ζητούνται μόνο όταν τις χρειάζεσαι. Ο σύνδεσμος για το επίσημο PDF είναι πάντα εκεί για το πλήρες κείμενο.
 
-## Something still is not right
+## Κάτι άλλο δεν πάει καλά
 
-Open an issue on [GitHub](https://github.com/mariosant/diavgeia-mcp/issues) with the question you asked and the message you got back.
+Άνοιξε ένα issue στο [GitHub](https://github.com/mariosant/diavgeia-mcp/issues) με την ερώτηση που έκανες και το μήνυμα που πήρες.

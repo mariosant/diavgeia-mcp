@@ -16,7 +16,7 @@ const socialImage = new URL('/favicon.svg', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="el">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,6 +29,7 @@ const socialImage = new URL('/favicon.svg', Astro.site);
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="el_GR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -38,7 +39,7 @@ const socialImage = new URL('/favicon.svg', Astro.site);
     <meta name="twitter:description" content={description} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
     <slot />
   </body>
 </html>

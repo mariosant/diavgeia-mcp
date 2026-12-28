@@ -1,25 +1,25 @@
 ---
-title: "Diavgeia, for your AI assistant."
-eyebrow: "Model Context Protocol server"
-description: "Ask your AI assistant about Greek public-sector decisions in plain language. diavgeia-mcp connects it to Diavgeia, the government's transparency portal."
+title: "Η Διαύγεια, δίπλα στον AI βοηθό σου."
+eyebrow: "MCP server για τη Διαύγεια"
+description: "Ρώτησε τον AI βοηθό σου για τις αποφάσεις του ελληνικού Δημοσίου σε απλή γλώσσα. Το diavgeia-mcp τον συνδέει με τη Διαύγεια."
 install: "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/mariosant/diavgeia-mcp/releases/latest/download/diavgeia-mcp-installer.sh | sh"
 ---
 
-Every day, Greek public bodies publish their decisions on Diavgeia (Δι@ύγεια): budgets, hires, contracts, grants, regulations. `diavgeia-mcp` lets your AI assistant read them for you. It is a small add-on for MCP-compatible assistants, and it needs no account or API key.
+Κάθε μέρα, οι δημόσιοι φορείς της Ελλάδας αναρτούν τις αποφάσεις τους στη Διαύγεια (Δι@ύγεια): προϋπολογισμούς, προσλήψεις, συμβάσεις, επιχορηγήσεις, κανονισμούς. Το `diavgeia-mcp` επιτρέπει στον AI βοηθό σου να τις διαβάζει για λογαριασμό σου. Είναι ένα μικρό πρόσθετο για συμβατούς βοηθούς AI (MCP) και δεν χρειάζεται λογαριασμό ή κλειδί API.
 
-## What you can do
+## Τι μπορείς να κάνεις
 
-- **Ask in your own words.** *"Which decisions did the Municipality of Athens publish last week?"* Your assistant turns the question into a search and hands back a short, readable list.
-- **Open a specific decision.** Have a reference code (an ADA)? Ask what the decision is about, who signed it and when, and get a link to the official PDF.
-- **Follow the money.** Search for payments, contracts and grants by tax number, amount or procurement code — or look for words inside the documents themselves.
-- **Find who is who.** Look up a ministry, municipality or other public body by name, VAT number or abbreviation, and see its units and officials.
-- **Nothing to worry about.** Read-only, no sign-up, no stored data. It only reads what Diavgeia already publishes for everyone.
+- **Ρώτα με τα δικά σου λόγια.** *«Ποιες αποφάσεις πήρε ο Δήμος Αθηναίων την προηγούμενη εβδομάδα;»* Ο βοηθός μετατρέπει την ερώτηση σε αναζήτηση και σου επιστρέφει μια σύντομη, ευανάγνωστη λίστα.
+- **Άνοιξε μια συγκεκριμένη απόφαση.** Έχεις έναν κωδικό ΑΔΑ; Ρώτα περί τίνος πρόκειται, ποιος την υπέγραψε και πότε, και πάρε τον σύνδεσμο για το επίσημο PDF.
+- **Ακολούθησε το χρήμα.** Ψάξε πληρωμές, συμβάσεις και επιχορηγήσεις με ΑΦΜ, ποσό ή κωδικό CPV — ή ψάξε λέξεις μέσα στα ίδια τα έγγραφα.
+- **Βρες ποιος είναι ποιος.** Κοίταξε ένα υπουργείο, δήμο ή άλλο δημόσιο φορέα με όνομα, ΑΦΜ ή συντομογραφία, και δες τις υπηρεσίες και τους υπογράφοντες του.
+- **Χωρίς άγχος.** Μόνο ανάγνωση, χωρίς εγγραφή, χωρίς αποθήκευση δεδομένων. Διαβάζει μόνο ό,τι η Διαύγεια δημοσιεύει ήδη για όλους.
 
-## Try asking
+## Δοκίμασε να ρωτήσεις
 
-- *"What did the Region of Attica decide about road works this month?"*
-- *"Summarise decision ΡΒΠΕ7ΛΞ-Ν1Ζ and give me the link to the PDF."*
-- *"Find contracts awarded to tax number 118633908 in December."*
-- *"Find the public body called δήμος αθηναίων and show its recent decisions."*
+- *«Τι αποφάσεις πήρε η Περιφέρεια Αττικής για οδικά έργα τον Νοέμβριο;»*
+- *«Σύνοψε την απόφαση ΡΒΠΕ7ΛΞ-Ν1Ζ και δώσε μου τον σύνδεσμο για το PDF.»*
+- *«Βρες συμβάσεις που δόθηκαν στο ΑΦΜ 118633908 τον Δεκέμβριο.»*
+- *«Βρες τον δημόσιο φορέα δήμος αθηναίων και δείξε μου πρόσφατες αποφάσεις του.»*
 
-Ready? The [getting started guide](/docs/getting-started/) walks through installing it and connecting your assistant. If you are curious about limits and behaviour, read [Good to know](/docs/good-to-know/).
+Ξεκίνα από τα [πρώτα βήματα](/docs/getting-started/) για να το εγκαταστήσεις και να το συνδέσεις με τον βοηθό σου. Για όρια και συμπεριφορά, δες τα [χρήσιμα να ξέρεις](/docs/good-to-know/).
