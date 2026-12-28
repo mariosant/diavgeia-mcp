@@ -108,17 +108,20 @@ push and pull request.
 
 ### Deployment (Dokploy, Nixpacks)
 
-The site is deployed as a static app on Dokploy using Nixpacks:
+The site is deployed as a static app on Dokploy (project `mariosant.dev`,
+environment `production`) using Nixpacks:
 
+- **Source:** custom Git, `https://github.com/mariosant/diavgeia-mcp.git`, branch `main`
 - **Build type:** Nixpacks
 - **Root directory / build path:** `web`
 - **Publish directory:** `dist` (static output; Dokploy serves it with its generated nginx on port 80)
-- **Domain:** `diavgeia-mcp.mariosant.dev` → container port `80`, HTTPS enabled
-- **Health check:** `/`
-- **Auto deploy:** on push to `main`
+- **Domain:** `diavgeia-mcp.mariosant.dev` → container port `80`, Let's Encrypt HTTPS
+- **DNS:** an `A` record for `diavgeia-mcp` pointing at the Dokploy server overrides the wildcard record
+- **Docker context:** `web` (used by Dokploy's static-site build step)
 
 `web/nixpacks.toml` pins Node 24 and runs `npm ci` then `npm run build`. No
-environment variables are required.
+environment variables are required. Deployments are triggered from the Dokploy
+dashboard or API; a GitHub webhook is not wired up.
 
 ## Usage
 
